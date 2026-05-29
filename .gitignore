@@ -1,2 +1,3 @@
-# Ignore markdown files (e.g. README.md, portfolio contents, documentation)
+# Ignore markdown files (e.g. portfolio contents, documentation)
 *.md
+!README.md

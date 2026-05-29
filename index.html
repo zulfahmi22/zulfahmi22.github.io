@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zulfahmi | Tech Lead & Software Engineer</title>
+    <meta name="description" content="Portfolio of Zulfahmi, Technical Lead and Software Engineer.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-mesh"></div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">Zulfahmi<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero">About</a></li>
+                <li><a href="#projects">Portfolios</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="https://github.com/zulfahmi22" target="_blank" class="github-btn">
+                <i class="ph-fill ph-github-logo"></i> GitHub
+            </a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero fade-in">
+            <div class="profile-container" id="profile-container">
+                <div class="profile-fallback" id="profile-fallback">Z</div>
+            </div>
+
+            <div class="hero-content">
+                <h1>Hi, I'm <span class="highlight" id="env-name">Zulfahmi</span></h1>
+                <p class="subtitle" id="env-role">Technical Lead & Software Engineer</p>
+                <div class="role-info">
+                    Designing resilient architectures, leading engineering teams, and building scalable platforms.
+                </div>
+            </div>
+
+            <a href="#projects" class="scroll-indicator">
+                <i class="ph-bold ph-caret-down"></i>
+            </a>
+        </section>
+
+        <!-- PROJECTS GALLERY -->
+        <section id="projects" class="projects slide-up">
+            <div class="section-header">
+                <h2>Featured Portfolios</h2>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Explore my recent projects and case
+                    studies.</p>
+            </div>
+
+            <div class="projects-grid">
+
+                <!-- Project Card 1: ICDP -->
+                <a href="icdp.html" class="project-card glass-card">
+                    <div class="project-card-icon">
+                        <i class="ph-duotone ph-chart-line-up"></i>
+                    </div>
+                    <div class="project-card-content">
+                        <div class="badge-small">Enterprise Platform</div>
+                        <h3>ICDP System</h3>
+                        <p>Intelligence Customer Data Platform for predictive collection and marketing processes.</p>
+                        <div class="project-tags">
+                            <span class="tag">Go</span>
+                            <span class="tag">Next.js</span>
+                            <span class="tag">GKE</span>
+                        </div>
+                    </div>
+                    <div class="project-card-arrow">
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </div>
+                </a>
+
+                <!-- Project Card 2: CoIns -->
+                <a href="coins.html" class="project-card glass-card">
+                    <div class="project-card-icon">
+                        <i class="ph-duotone ph-rocket"></i>
+                    </div>
+                    <div class="project-card-content">
+                        <div class="badge-small">Collection Ecosystem</div>
+                        <h3>Coins System</h3>
+                        <p>Enterprise mobile and web platform for real-time field collections and routing.</p>
+                        <div class="project-tags">
+                            <span class="tag">React Native</span>
+                            <span class="tag">Go</span>
+                            <span class="tag">Airflow</span>
+                        </div>
+                    </div>
+                    <div class="project-card-arrow">
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- SECTION DIVIDER -->
+        <div class="section-divider"></div>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="contact slide-up">
+            <div class="section-header text-center">
+                <h2>Let's Connect</h2>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Feel free to reach out for collaborations
+                    or just a friendly hello.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Email -->
+                <a href="mailto:zulfahmibibot95@gmail.com" id="env-email-link" class="contact-card glass-card">
+                    <div class="contact-icon">
+                        <i class="ph-duotone ph-envelope-simple"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p id="env-email-text">zulfahmibibot95@gmail.com</p>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://linkedin.com/in/dummy-profile" id="env-linkedin-link" target="_blank"
+                    class="contact-card glass-card">
+                    <div class="contact-icon" style="color: #3b82f6;">
+                        <i class="ph-fill ph-linkedin-logo"></i>
+                    </div>
+                    <h3>LinkedIn</h3>
+                    <p id="env-linkedin-text">linkedin.com/in/dummy-profile</p>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com/zulfahmi22" id="env-github-link" target="_blank"
+                    class="contact-card glass-card">
+                    <div class="contact-icon" style="color: #F3F4F6;">
+                        <i class="ph-fill ph-github-logo"></i>
+                    </div>
+                    <h3>GitHub</h3>
+                    <p id="env-github-text">github.com/zulfahmi22</p>
+                </a>
+
+                <!-- Phone / WhatsApp -->
+                <a href="https://wa.me/6280000000000" id="env-whatsapp-link" target="_blank"
+                    class="contact-card glass-card">
+                    <div class="contact-icon" style="color: #10b981;">
+                        <i class="ph-fill ph-whatsapp-logo"></i>
+                    </div>
+                    <h3>WhatsApp</h3>
+                    <p id="env-whatsapp-text">+62 800-0000-0000</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Zulfahmi. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

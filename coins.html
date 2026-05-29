@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coins | Zulfahmi Portfolio</title>
+    <meta name="description" content="Case Study: CoIns (New Collection System) by Zulfahmi.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-mesh"></div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo"><i class="ph-bold ph-arrow-left"></i> Back to Home</a>
+            <ul class="nav-links">
+                <li><a href="#about">Summary</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#engineering">Engineering</a></li>
+                <li><a href="#impact">Impact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-page">
+        <!-- PROJECT HEADER -->
+        <section class="project-hero fade-in">
+            <div class="badge">
+                <i class="ph-fill ph-rocket"></i>
+                Enterprise Collection Ecosystem
+            </div>
+            <h1>Coins System</h1>
+            <p class="subtitle">New Collection System • PT Sinarmas Multifinance</p>
+            <div class="project-tags">
+                <span class="tag">React Native</span>
+                <span class="tag">Go</span>
+                <span class="tag">Next.js</span>
+                <span class="tag">Airflow</span>
+                <span class="tag">GKE</span>
+            </div>
+        </section>
+
+        <!-- EXECUTIVE SUMMARY -->
+        <section id="about" class="executive-summary slide-up">
+            <div class="section-header">
+                <h2>Executive Summary</h2>
+            </div>
+            <div class="glass-card">
+                <p><strong>Coins (New Collection System)</strong> is a modern collection application ecosystem at PT
+                    Sinarmas Multifinance designed to replace the legacy collection system. As the <strong>Technical
+                        Lead</strong>, I architected and led the development of this distributed platform end-to-end.
+                </p>
+                <p>This platform resolves data silos and field inefficiencies by connecting real-time data from the core
+                    legacy system directly to the hands of field collectors (via the mobile app), while providing full
+                    visibility to the management team (via the web dashboard).</p>
+
+                <div class="platform-grid">
+                    <div class="platform-card">
+                        <i class="ph-duotone ph-device-mobile"></i>
+                        <h3>coins-app</h3>
+                        <p>Field collection mobile application built with React Native (Expo) + TypeScript.</p>
+                    </div>
+                    <div class="platform-card">
+                        <i class="ph-duotone ph-terminal-window"></i>
+                        <h3>coins-api</h3>
+                        <p>A highly scalable backend REST API serving millions of requests using Go + Gin.</p>
+                    </div>
+                    <div class="platform-card">
+                        <i class="ph-duotone ph-desktop"></i>
+                        <h3>coins-web</h3>
+                        <p>A web dashboard for managerial operations built with Next.js 14+.</p>
+                    </div>
+                    <div class="platform-card">
+                        <i class="ph-duotone ph-arrows-merge"></i>
+                        <h3>smmf-airflow</h3>
+                        <p>A Python/Airflow-based data pipeline for synchronizing critical operational data.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section id="architecture" class="architecture slide-up">
+            <div class="section-header">
+                <h2>System Architecture & Design</h2>
+            </div>
+            <div class="glass-card">
+                <p>The system is designed using a microservices-ready approach with a distributed architecture that
+                    strictly separates user applications, business logic, and background Extract, Transform, Load (ETL)
+                    processes.</p>
+
+                <div class="custom-arch">
+                    <!-- Top Row -->
+                    <div class="arch-row">
+                        <div class="arch-box">
+                            <i class="ph-duotone ph-device-mobile" style="color: #a78bfa;"></i>
+                            <div class="arch-text">
+                                <strong>coins-app</strong>
+                                <span>React Native</span>
+                            </div>
+                        </div>
+                        <div class="arch-box">
+                            <i class="ph-duotone ph-desktop" style="color: #38bdf8;"></i>
+                            <div class="arch-text">
+                                <strong>coins-web</strong>
+                                <span>Next.js</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connector -->
+                    <div class="arch-connector">
+                        <div class="connector-label">HTTPS / REST API</div>
+                        <i class="ph-bold ph-arrows-down-up connector-icon"></i>
+                    </div>
+
+                    <!-- API -->
+                    <div class="arch-box gke-border">
+                        <span class="gke-label"><i class="ph-fill ph-google-logo"></i> GKE Namespace: coins</span>
+                        <i class="ph-duotone ph-terminal-window" style="color: #00add8;"></i>
+                        <div class="arch-text">
+                            <strong>coins-api</strong>
+                            <span>Go + Gin</span>
+                        </div>
+                    </div>
+
+                    <!-- Connector -->
+                    <div class="arch-connector" style="height: 40px;">
+                        <i class="ph-bold ph-arrows-down-up connector-icon"></i>
+                    </div>
+
+                    <!-- Bottom Row -->
+                    <div class="arch-row">
+                        <div class="arch-box db-box">
+                            <i class="ph-duotone ph-database" style="color: #3b82f6;"></i>
+                            <div class="arch-text">
+                                <strong>PostgreSQL 12+</strong>
+                                <span>Central DB</span>
+                            </div>
+                        </div>
+
+                        <div class="arch-box ext-box">
+                            <i class="ph-duotone ph-arrows-split" style="color: #10b981;"></i>
+                            <div class="arch-text">
+                                <strong>smmf-airflow</strong>
+                                <span>Python ETL</span>
+                            </div>
+                        </div>
+
+                        <div class="arch-box ext-box">
+                            <i class="ph-duotone ph-hard-drives" style="color: #f59e0b;"></i>
+                            <div class="arch-text">
+                                <strong>Core Legacy System</strong>
+                                <span>Data Source</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="layers-grid" style="margin-top: 3rem;">
+                    <div class="layer-item">
+                        <h4 style="color: #10b981;">1. Data Extraction (Airflow)</h4>
+                        <p>Extracts Daily Visit Lists (DKH) and overdue data from the legacy core system.</p>
+                    </div>
+                    <div class="layer-item">
+                        <h4 style="color: #3b82f6;">2. Data Storage</h4>
+                        <p>Synchronizes directly into an optimized PostgreSQL instance.</p>
+                    </div>
+                    <div class="layer-item">
+                        <h4 style="color: #00add8;">3. API Service</h4>
+                        <p>coins-api serves this data with extremely low latency.</p>
+                    </div>
+                    <div class="layer-item">
+                        <h4 style="color: #a78bfa;">4. Field Execution</h4>
+                        <p>Collectors use the mobile app to report visit outcomes in real-time.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENGINEERING DETAILS -->
+        <section id="engineering" class="engineering slide-up">
+            <div class="section-header">
+                <h2>Engineering Implementation</h2>
+            </div>
+
+            <div class="grid-2">
+                <!-- Mobile App -->
+                <div class="glass-card detail-card">
+                    <div class="card-icon"><i class="ph-duotone ph-device-mobile"></i></div>
+                    <h3>Mobile App Engineering</h3>
+                    <p class="tech-stack">React Native (Expo v54) • TypeScript</p>
+
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <h4>State & Data Management</h4>
+                            <p>React Query for aggressive caching, background fetching, and optimistic updates for
+                                unstable networks.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Map & Location Services</h4>
+                            <p>Deep integration with expo-location to visualize DKH visit routes.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Firebase & Analytics</h4>
+                            <p>Crashlytics, Messaging, and Remote Config for real-time monitoring.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div class="glass-card detail-card">
+                    <div class="card-icon"><i class="ph-duotone ph-terminal-window"></i></div>
+                    <h3>Backend Engineering</h3>
+                    <p class="tech-stack">Go 1.25 • Gin • GORM</p>
+
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <h4>Clean Architecture</h4>
+                            <p>Delivery, UseCase, Repository, and Entity layers ensuring 100% testable code.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Standardized API</h4>
+                            <p>Custom wrappers for standardized JSON responses and input validation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Pipeline -->
+                <div class="glass-card detail-card">
+                    <div class="card-icon"><i class="ph-duotone ph-arrows-split"></i></div>
+                    <h3>Data Pipeline & ETL</h3>
+                    <p class="tech-stack">Python • Apache Airflow</p>
+
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <h4>Scheduled DAGs</h4>
+                            <p>Critical async pipelines for generating DKH, aging reports, and payment syncs.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Automated Alerting</h4>
+                            <p>Google Chat callbacks trigger notifications for pipeline failures.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DevOps -->
+                <div class="glass-card detail-card">
+                    <div class="card-icon"><i class="ph-duotone ph-cloud-arrow-up"></i></div>
+                    <h3>DevOps & QA</h3>
+                    <p class="tech-stack">GKE • EAS • Cloud Build</p>
+
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <h4>Mobile DevOps</h4>
+                            <p>EAS (Expo Application Services) for automated APK/AAB builds and OTA updates.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>CI/CD & Infrastructure</h4>
+                            <p>Cloud Build for GKE deployments. Strict Makefiles forcing linting before merges.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMPACT -->
+        <section id="impact" class="impact slide-up">
+            <div class="section-header">
+                <h2>Business Impact</h2>
+            </div>
+            <div class="impact-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-value">Zero</div>
+                    <div class="stat-label">Paper Usage</div>
+                    <p>Eliminated reliance on paper-based Daily Visit Lists (DKH).</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-value">Live</div>
+                    <div class="stat-label">Real-Time Routing</div>
+                    <p>Visit outcomes transmitted instantly with location coordinates.</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-value">Safe</div>
+                    <div class="stat-label">Double-Billing Prevented</div>
+                    <p>Airflow syncs payments constantly, preventing redundant billing.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Prepared by Zulfahmi — Technical Lead, PT Sinarmas Multifinance.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

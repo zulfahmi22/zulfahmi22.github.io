@@ -1,12 +1,12 @@
 :root {
-    /* Color Palette - Premium Dark */
-    --bg-dark: #0B0F19;
-    --bg-card: rgba(20, 26, 39, 0.6);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --text-primary: #F3F4F6;
-    --text-secondary: #9CA3AF;
-    --accent-blue: #3B82F6;
-    --accent-purple: #8B5CF6;
+    /* Color Palette - Bright Khaki Theme */
+    --bg-dark: #FAF8F5;
+    --bg-card: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --text-primary: #111111;
+    --text-secondary: #333333;
+    --accent-blue: #A68A64;
+    --accent-purple: #D4B886;
     --accent-gradient: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
     
     /* Typography */
@@ -43,8 +43,8 @@ body {
     width: 100vw;
     height: 100vh;
     z-index: -1;
-    background: radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.15), transparent 25%);
+    background: radial-gradient(circle at 15% 50%, rgba(166, 138, 100, 0.2), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(212, 184, 134, 0.2), transparent 25%);
     filter: blur(60px);
     animation: breath 15s ease-in-out infinite alternate;
 }
@@ -71,7 +71,7 @@ body {
 }
 
 .navbar.scrolled {
-    background: rgba(11, 15, 25, 0.85);
+    background: rgba(244, 241, 234, 0.85);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--glass-border);
@@ -125,7 +125,7 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.05);
     color: var(--text-primary);
     text-decoration: none;
     padding: 0.6rem 1.2rem;
@@ -137,7 +137,7 @@ body {
 }
 
 .github-btn:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(0, 0, 0, 0.1);
     transform: translateY(-2px);
 }
 
@@ -181,7 +181,7 @@ h3 {
 }
 
 .glass-card:hover {
-    border-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(0, 0, 0, 0.2);
     transform: translateY(-5px);
 }
 
@@ -243,26 +243,26 @@ h3 {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: rgba(251, 191, 36, 0.1);
-    color: #FBBF24;
+    background: rgba(166, 138, 100, 0.1);
+    color: #A68A64;
     padding: 0.5rem 1rem;
     border-radius: 20px;
     font-size: 0.85rem;
     font-weight: 600;
     margin-bottom: 1.5rem;
-    border: 1px solid rgba(251, 191, 36, 0.2);
+    border: 1px solid rgba(166, 138, 100, 0.2);
 }
 
 .badge-small {
     display: inline-block;
-    background: rgba(59, 130, 246, 0.15);
+    background: rgba(166, 138, 100, 0.15);
     color: var(--accent-blue);
     padding: 0.3rem 0.8rem;
     border-radius: 12px;
     font-size: 0.75rem;
     font-weight: 600;
     margin-bottom: 1rem;
-    border: 1px solid rgba(59, 130, 246, 0.3);
+    border: 1px solid rgba(166, 138, 100, 0.3);
 }
 
 .hero-content h1, .project-hero h1 {
@@ -282,7 +282,7 @@ h3 {
     font-size: 1.5rem;
     color: var(--text-secondary);
     margin-bottom: 2rem;
-    font-weight: 300;
+    font-weight: 500;
 }
 
 .role-info {
@@ -370,7 +370,7 @@ h3 {
 }
 
 .tag {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(0, 0, 0, 0.05);
     border: 1px solid var(--glass-border);
     padding: 0.3rem 0.8rem;
     border-radius: 20px;
@@ -395,29 +395,29 @@ h3 {
 }
 
 .placeholder-card {
-    border: 1px dashed rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed rgba(0, 0, 0, 0.2);
+    background: rgba(0, 0, 0, 0.02);
 }
 .placeholder-card:hover {
-    border-color: rgba(255, 255, 255, 0.4);
+    border-color: rgba(0, 0, 0, 0.4);
 }
 
 /* Executive Summary / Shared content sections */
 .executive-summary .glass-card p {
     margin-bottom: 1.5rem;
     font-size: 1.1rem;
-    color: rgba(243, 244, 246, 0.9);
+    color: var(--text-secondary);
 }
 
 .platform-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
     margin-top: 2rem;
 }
 
 .platform-card {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(0, 0, 0, 0.03);
     border: 1px solid var(--glass-border);
     border-radius: 12px;
     padding: 1.5rem;
@@ -431,7 +431,7 @@ h3 {
 
 /* Architecture */
 .mermaid-container {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(0, 0, 0, 0.03);
     border-radius: 12px;
     padding: 2rem;
     margin: 2rem 0;
@@ -470,7 +470,7 @@ h3 {
 
 .card-icon {
     font-size: 2.5rem;
-    color: rgba(255, 255, 255, 0.1);
+    color: rgba(0, 0, 0, 0.1);
     position: absolute;
     top: 2rem;
     right: 2rem;
@@ -577,7 +577,7 @@ h3 {
 }
 
 .arch-box {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(0, 0, 0, 0.03);
     border: 1px solid var(--glass-border);
     border-radius: 12px;
     padding: 1.2rem 2rem;
@@ -592,8 +592,8 @@ h3 {
 
 .arch-box:hover {
     transform: translateY(-5px);
-    border-color: rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(0, 0, 0, 0.2);
+    background: rgba(0, 0, 0, 0.06);
 }
 
 .arch-box i {
@@ -616,8 +616,8 @@ h3 {
 }
 
 .gke-border {
-    border: 1px dashed rgba(59, 130, 246, 0.6);
-    background: rgba(59, 130, 246, 0.05);
+    border: 1px dashed rgba(166, 138, 100, 0.6);
+    background: rgba(166, 138, 100, 0.05);
     padding-top: 2.5rem;
 }
 
@@ -626,7 +626,7 @@ h3 {
     top: 0.6rem;
     left: 1.2rem;
     font-size: 0.75rem;
-    color: #60a5fa;
+    color: #A68A64;
     font-weight: 600;
     letter-spacing: 0.5px;
     display: flex;
@@ -648,10 +648,10 @@ h3 {
 }
 
 .connector-label {
-    background: rgba(20, 26, 39, 0.8);
+    background: rgba(244, 241, 234, 0.8);
     backdrop-filter: blur(4px);
     padding: 0.4rem 1rem;
-    border: 1px solid rgba(255,255,255,0.1);
+    border: 1px solid rgba(0,0,0,0.1);
     border-radius: 20px;
     font-size: 0.8rem;
     color: var(--text-secondary);
@@ -661,7 +661,7 @@ h3 {
 
 .connector-icon {
     font-size: 1.5rem !important;
-    color: rgba(255, 255, 255, 0.2);
+    color: rgba(0, 0, 0, 0.2);
 }
 
 .arch-row {
@@ -757,7 +757,7 @@ h3 {
         display: none;
     }
     
-    .projects-grid, .arch-row, .contact-grid {
+    .projects-grid, .arch-row, .contact-grid, .platform-grid {
         grid-template-columns: 1fr;
         flex-direction: column;
     }

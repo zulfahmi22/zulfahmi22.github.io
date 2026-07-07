@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simetris | Zulfahmi Portfolio</title>
+    <meta name="description" content="Case Study: Simetris (Multifinance Mobile Platform) by Zulfahmi.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-mesh"></div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo"><i class="ph-bold ph-arrow-left"></i> Back to Home</a>
+            <ul class="nav-links">
+                <li><a href="#about">Summary</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#impact">Impact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-page">
+        <!-- PROJECT HEADER -->
+        <section class="project-hero fade-in">
+            <div class="badge">
+                <i class="ph-fill ph-device-mobile"></i>
+                Mobile Platform Ecosystem
+            </div>
+            <h1>Simetris</h1>
+            <p class="subtitle">Multifinance Mobile Platform • PT Sinarmas Multifinance</p>
+            <div class="project-tags">
+                <span class="tag">Mobile App</span>
+                <span class="tag">Backend API</span>
+                <span class="tag">Microservices</span>
+                <span class="tag">Integration</span>
+            </div>
+        </section>
+
+        <!-- EXECUTIVE SUMMARY -->
+        <section id="about" class="executive-summary slide-up">
+            <div class="section-header">
+                <h2>Executive Summary</h2>
+            </div>
+            <div class="glass-card">
+                <p><strong>Simetris</strong> is a multifinance mobile application ecosystem for PT Sinarmas Multifinance, designed specifically for customers and sales agents. It provides a secure and standardized digital channel for vehicle financing, identity verification, and agency network management.
+                </p>
+                <p>Behind the application is a robust backend system that orchestrates data, applies business rules, and communicates with internal company systems to ensure the user experience remains seamless, simple, and consistent.</p>
+
+                <div class="platform-grid">
+                    <div class="platform-card">
+                        <i class="ph-duotone ph-device-mobile"></i>
+                        <h3>simasfin-app</h3>
+                        <p>Mobile application utilized by customers for simulations and agents for sales operations.</p>
+                    </div>
+                    <div class="platform-card">
+                        <i class="ph-duotone ph-terminal-window"></i>
+                        <h3>simasfin-backend</h3>
+                        <p>Backend API services handling authentication, customer data, agents, and dealer operations.</p>
+                    </div>
+                    <div class="platform-card">
+                        <i class="ph-duotone ph-buildings"></i>
+                        <h3>Internal System</h3>
+                        <p>Integration with existing SMF core systems for master data, KYC process, and credit calculations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section id="features" class="architecture slide-up">
+            <div class="section-header">
+                <h2>Key Features & User Journey</h2>
+            </div>
+            <div class="glass-card">
+                <div class="layers-grid">
+                    <div class="layer-item">
+                        <h4 style="color: #3b82f6;">Registration & Identity Verification (KYC)</h4>
+                        <p>OTP-based registration with secure PIN. KYC process includes ID card (KTP) upload, liveness check (selfie), and automated data validation.</p>
+                    </div>
+                    <div class="layer-item">
+                        <h4 style="color: #10b981;">Vehicle Credit Simulation</h4>
+                        <p>Dynamic calculations based on region and vehicle type, providing customizable installment options, insurance configurations, and shareable quotations.</p>
+                    </div>
+                    <div class="layer-item">
+                        <h4 style="color: #a78bfa;">Agency Network Management</h4>
+                        <p>Tools for agents to generate referral codes, monitor their downlines, and manage daily sales team operations.</p>
+                    </div>
+                    <div class="layer-item">
+                        <h4 style="color: #f59e0b;">Formal Credit Application</h4>
+                        <p>Agents can seamlessly transition simulated prospects into formal credit applications directly through the app.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section id="architecture" class="architecture slide-up">
+            <div class="section-header">
+                <h2>System Architecture & Interaction</h2>
+            </div>
+            <div class="glass-card">
+                <p>The system is built on a service-oriented architecture that bridges external users with secure internal core systems.</p>
+
+                <div class="custom-arch">
+                    <!-- Top Row -->
+                    <div class="arch-row">
+                        <div class="arch-box">
+                            <i class="ph-duotone ph-device-mobile" style="color: #a78bfa;"></i>
+                            <div class="arch-text">
+                                <strong>Simetris App</strong>
+                                <span>Mobile Application</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connector -->
+                    <div class="arch-connector">
+                        <div class="connector-label">HTTPS / REST API</div>
+                        <i class="ph-bold ph-arrows-down-up connector-icon"></i>
+                    </div>
+
+                    <!-- API -->
+                    <div class="arch-box gke-border">
+                        <i class="ph-duotone ph-terminal-window" style="color: #00add8;"></i>
+                        <div class="arch-text">
+                            <strong>Simetris Backend</strong>
+                            <span>API Services & Storage</span>
+                        </div>
+                    </div>
+
+                    <!-- Connector -->
+                    <div class="arch-connector" style="height: 40px;">
+                        <i class="ph-bold ph-arrows-down-up connector-icon"></i>
+                    </div>
+
+                    <!-- Bottom Row -->
+                    <div class="arch-row">
+                        <div class="arch-box db-box">
+                            <i class="ph-duotone ph-buildings" style="color: #3b82f6;"></i>
+                            <div class="arch-text">
+                                <strong>SMF Internal System</strong>
+                                <span>Master Data & Calculations</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="layers-grid" style="margin-top: 3rem;">
+                    <div class="layer-item">
+                        <h4 style="color: #10b981;">1. Request Initialization</h4>
+                        <p>The mobile app sends KYC data or simulation parameters to the backend securely.</p>
+                    </div>
+                    <div class="layer-item">
+                        <h4 style="color: #3b82f6;">2. Data Processing</h4>
+                        <p>The backend coordinates with internal SMF systems for master data, OCR validations, and core credit algorithms.</p>
+                    </div>
+                    <div class="layer-item">
+                        <h4 style="color: #00add8;">3. Seamless Response</h4>
+                        <p>Computed results are sanitized and returned to the application to be displayed natively to the user.</p>
+                    </div>
+                    <div class="layer-item">
+                        <h4 style="color: #a78bfa;">4. Real-time Notifications</h4>
+                        <p>Status updates (e.g., application approval) are delivered asynchronously via Push Notifications.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMPACT -->
+        <section id="impact" class="impact slide-up">
+            <div class="section-header">
+                <h2>Business Impact & Security</h2>
+            </div>
+            <div class="impact-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-value">One</div>
+                    <div class="stat-label">Operations</div>
+                    <p>Customer data, verifications, and simulations follow one unified company policy.</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-value">Safe</div>
+                    <div class="stat-label">Data Privacy</div>
+                    <p>Sensitive data (NIK, PIN) is safely handled with strict standards and never exposed.</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-value">Sync</div>
+                    <div class="stat-label">Agency Network</div>
+                    <p>Referrals, teams, and downline networks are systematically synced and managed.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Prepared by Zulfahmi — Technical Lead, PT Sinarmas Multifinance.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

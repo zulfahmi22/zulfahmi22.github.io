@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEASY | Zulfahmi Portfolio</title>
+    <meta name="description" content="Case Study: DEASY (Dealer Management System) by Zulfahmi.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-mesh"></div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo"><i class="ph-bold ph-arrow-left"></i> Back to Home</a>
+            <ul class="nav-links">
+                <li><a href="#about">Summary</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#engineering">Engineering</a></li>
+                <li><a href="#impact">Impact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-page">
+        <!-- PROJECT HEADER -->
+        <section class="project-hero fade-in">
+            <div class="badge">
+                <i class="ph-fill ph-storefront"></i>
+                Dealer Management Platform
+            </div>
+            <h1>DEASY</h1>
+            <p class="subtitle">Dealer Management System • PT KB Finansia Multi Finance</p>
+            <div class="project-tags">
+                <span class="tag">Go (Echo)</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">Flutter</span>
+                <span class="tag">REST API</span>
+            </div>
+        </section>
+
+        <!-- EXECUTIVE SUMMARY -->
+        <section id="about" class="executive-summary slide-up">
+            <div class="section-header">
+                <h2>Executive Summary</h2>
+            </div>
+            <div class="glass-card">
+                <p><strong>DEASY</strong> is a comprehensive Dealer Management System built for PT KB Finansia Multi Finance. The platform empowers dealers with self-service capabilities, real-time transaction tracking, and streamlined integration with corporate partner ecosystems.
+                </p>
+                <p>As part of the core engineering team, I was responsible for designing and developing the <strong>Backend Service</strong> that powers the entire application. My backend infrastructure ensures that the multi-platform mobile and web applications run seamlessly while integrating flawlessly with other internal services via RESTful APIs.</p>
+
+                <div class="platform-grid">
+                    <div class="platform-card">
+                        <i class="ph-duotone ph-device-mobile"></i>
+                        <h3>deasy-mobile & web</h3>
+                        <p>A multi-platform application built with Flutter, supporting Android, iOS, and Web seamlessly.</p>
+                    </div>
+                    <div class="platform-card">
+                        <i class="ph-duotone ph-terminal-window"></i>
+                        <h3>deasy-backend</h3>
+                        <p>A highly concurrent RESTful API backend service engineered with Go (Echo Framework) and PostgreSQL.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section id="architecture" class="architecture slide-up">
+            <div class="section-header">
+                <h2>System Architecture & Design</h2>
+            </div>
+            <div class="glass-card">
+                <p>The system is built on a service-oriented architecture, focusing heavily on API-driven communication to ensure flexibility for partner integrations and mobile consumption.</p>
+
+                <div class="custom-arch">
+                    <!-- Top Row -->
+                    <div class="arch-row">
+                        <div class="arch-box">
+                            <i class="ph-duotone ph-device-mobile" style="color: #a78bfa;"></i>
+                            <div class="arch-text">
+                                <strong>Deasy Mobile & Web</strong>
+                                <span>Flutter (iOS, Android, & Web)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connector -->
+                    <div class="arch-connector">
+                        <div class="connector-label">REST API (JSON)</div>
+                        <i class="ph-bold ph-arrows-down-up connector-icon"></i>
+                    </div>
+
+                    <!-- API -->
+                    <div class="arch-box gke-border">
+                        <i class="ph-duotone ph-terminal-window" style="color: #00add8;"></i>
+                        <div class="arch-text">
+                            <strong>Deasy Backend Service</strong>
+                            <span>Go + Echo Framework</span>
+                        </div>
+                    </div>
+
+                    <!-- Connector -->
+                    <div class="arch-connector" style="height: 40px;">
+                        <i class="ph-bold ph-arrows-down-up connector-icon"></i>
+                    </div>
+
+                    <!-- Bottom Row -->
+                    <div class="arch-row">
+                        <div class="arch-box db-box">
+                            <i class="ph-duotone ph-database" style="color: #3b82f6;"></i>
+                            <div class="arch-text">
+                                <strong>PostgreSQL</strong>
+                                <span>Relational Storage</span>
+                            </div>
+                        </div>
+                        
+                        <div class="arch-box ext-box">
+                            <i class="ph-duotone ph-plugs-connected" style="color: #10b981;"></i>
+                            <div class="arch-text">
+                                <strong>Internal Services</strong>
+                                <span>Integration Gateway</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENGINEERING DETAILS -->
+        <section id="engineering" class="engineering slide-up">
+            <div class="section-header">
+                <h2>Engineering Implementation</h2>
+            </div>
+            
+            <div class="grid-2">
+                <!-- Backend -->
+                <div class="glass-card detail-card">
+                    <div class="card-icon"><i class="ph-duotone ph-terminal-window"></i></div>
+                    <h3>Backend Service (Go)</h3>
+                    <p class="tech-stack">Go • Echo Framework • PostgreSQL</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <h4>High-Performance Routing</h4>
+                            <p>Utilized the Echo framework in Go to handle high-throughput HTTP requests with extremely low memory footprint.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Database Design</h4>
+                            <p>Architected robust relational schemas in PostgreSQL to store critical dealer profiles, application statuses, and transaction logs.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Integration -->
+                <div class="glass-card detail-card">
+                    <div class="card-icon"><i class="ph-duotone ph-arrows-merge"></i></div>
+                    <h3>API & Integration</h3>
+                    <p class="tech-stack">RESTful API • Multi-platform</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <h4>Mobile Compatibility</h4>
+                            <p>Designed clean and versioned RESTful APIs specifically tailored to be efficiently consumed by the Flutter clients (Android, iOS, & Web).</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Cross-Service Communication</h4>
+                            <p>Implemented secure REST endpoints to talk to other internal company hubs, ensuring real-time data sync across the enterprise.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMPACT -->
+        <section id="impact" class="impact slide-up">
+            <div class="section-header">
+                <h2>Technical Impact</h2>
+            </div>
+            <div class="impact-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-value">Fast</div>
+                    <div class="stat-label">Performance</div>
+                    <p>Go and Echo framework ensure lightning-fast API responses for dealers on the field.</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-value">Sync</div>
+                    <div class="stat-label">Integration</div>
+                    <p>Seamless data exchange via RESTful APIs with corporate partner ecosystems.</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-value">Scale</div>
+                    <div class="stat-label">Reliability</div>
+                    <p>The backend effortlessly scales to support growing daily active dealers and transactions.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Prepared by Zulfahmi — Technical Lead & Software Engineer.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAaS | Zulfahmi Portfolio</title>
+    <meta name="description" content="Case Study: RAaS (Risk Assessment as a Service) by Zulfahmi.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-mesh"></div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo"><i class="ph-bold ph-arrow-left"></i> Back to Home</a>
+            <ul class="nav-links">
+                <li><a href="#about">Summary</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#engineering">Engineering</a></li>
+                <li><a href="#impact">Impact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-page">
+        <!-- PROJECT HEADER -->
+        <section class="project-hero fade-in">
+            <div class="badge">
+                <i class="ph-fill ph-shield-check"></i>
+                Backend Service
+            </div>
+            <h1>RAaS</h1>
+            <p class="subtitle">Risk Assessment as a Service • PT Sinarmas Multifinance (2026-Present)</p>
+            <div class="project-tags">
+                <span class="tag">Microservice</span>
+                <span class="tag">Airflow</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">REST API</span>
+            </div>
+        </section>
+
+        <!-- EXECUTIVE SUMMARY -->
+        <section id="about" class="executive-summary slide-up">
+            <div class="section-header">
+                <h2>Executive Summary</h2>
+            </div>
+            <div class="glass-card">
+                <p><strong>RAaS (Risk Assessment as a Service)</strong> is a centralized middleware that supports credit risk decisions for PT Sinarmas Multifinance lending products. It acts as a trusted middle layer between front-office applications (such as Web BNS and PEGA) and external data sources.</p>
+                <p>The service is designed to evaluate loan applications before approval by collecting applicant information, checking credit history through bureaus (e.g., SLIK), applying business scoring rules, and returning an auditable recommendation for downstream systems.</p>
+
+                <div class="platform-grid">
+                    <div class="platform-card">
+                        <i class="ph-duotone ph-terminal-window"></i>
+                        <h3>raas-api</h3>
+                        <p>The core HTTP service handling application inquiries, rule-based scoring, and external credit bureau integrations securely.</p>
+                    </div>
+                    <div class="platform-card">
+                        <i class="ph-duotone ph-clock"></i>
+                        <h3>smmf-airflow</h3>
+                        <p>Scheduled background jobs that trigger asynchronous RAaS operations such as credit polling, resubmissions, and negative-list syncing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section id="architecture" class="architecture slide-up">
+            <div class="section-header">
+                <h2>System Architecture & Interaction</h2>
+            </div>
+            <div class="glass-card">
+                <p>RAaS processes applications across different financial products like PPIH (Hajj), 4W (Car), and 2W (Motorbike) financing, orchestrating data seamlessly with internal and external parties.</p>
+
+                <div class="custom-arch">
+                    <!-- Top Row -->
+                    <div class="arch-row">
+                        <div class="arch-box">
+                            <i class="ph-duotone ph-browser" style="color: #a78bfa;"></i>
+                            <div class="arch-text">
+                                <strong>Front Office</strong>
+                                <span>Web BNS / PEGA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connector -->
+                    <div class="arch-connector">
+                        <div class="connector-label">Submit Application</div>
+                        <i class="ph-bold ph-arrows-down-up connector-icon"></i>
+                    </div>
+
+                    <!-- API -->
+                    <div class="arch-box gke-border">
+                        <i class="ph-duotone ph-shield-check" style="color: #00add8;"></i>
+                        <div class="arch-text">
+                            <strong>RAaS Core</strong>
+                            <span>Risk Engine & Cache</span>
+                        </div>
+                    </div>
+
+                    <!-- Connector -->
+                    <div class="arch-connector" style="height: 40px;">
+                        <i class="ph-bold ph-arrows-down-up connector-icon"></i>
+                    </div>
+
+                    <!-- Bottom Row -->
+                    <div class="arch-row">
+                        <div class="arch-box db-box">
+                            <i class="ph-duotone ph-database" style="color: #3b82f6;"></i>
+                            <div class="arch-text">
+                                <strong>PostgreSQL</strong>
+                                <span>Relational DB</span>
+                            </div>
+                        </div>
+                        
+                        <div class="arch-box ext-box">
+                            <i class="ph-duotone ph-clock" style="color: #fbbf24;"></i>
+                            <div class="arch-text">
+                                <strong>Airflow</strong>
+                                <span>Background Jobs</span>
+                            </div>
+                        </div>
+
+                        <div class="arch-box ext-box">
+                            <i class="ph-duotone ph-bank" style="color: #10b981;"></i>
+                            <div class="arch-text">
+                                <strong>Credit Bureau</strong>
+                                <span>SLIK & Data Sources</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENGINEERING DETAILS -->
+        <section id="engineering" class="engineering slide-up">
+            <div class="section-header">
+                <h2>Engineering Implementation</h2>
+            </div>
+            
+            <div class="grid-2">
+                <!-- Backend -->
+                <div class="glass-card detail-card">
+                    <div class="card-icon"><i class="ph-duotone ph-lock-key"></i></div>
+                    <h3>Security & Privacy</h3>
+                    <p class="tech-stack">Encryption • Hashing</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <h4>Data Protection</h4>
+                            <p>National ID numbers and sensitive personal fields are encrypted and hashed, never stored in plain text, ensuring robust consumer privacy.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Auditable Tracing</h4>
+                            <p>Every scoring request is processed with a unique reference identifier to ensure compliance, auditing, and troubleshooting support.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Integration -->
+                <div class="glass-card detail-card">
+                    <div class="card-icon"><i class="ph-duotone ph-arrows-merge"></i></div>
+                    <h3>Asynchronous Processing</h3>
+                    <p class="tech-stack">Airflow • Polling • Retries</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <h4>Credit Polling</h4>
+                            <p>For products requiring bureau data, the system schedules recurring background checks to prevent front-end timeouts during external fetches.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Resubmission & Sync</h4>
+                            <p>Airflow handles the hourly retries for held cases and syncs negative-list reference data daily directly into the RAaS database.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMPACT -->
+        <section id="impact" class="impact slide-up">
+            <div class="section-header">
+                <h2>Technical Impact</h2>
+            </div>
+            <div class="impact-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-value">Sync</div>
+                    <div class="stat-label">Consistency</div>
+                    <p>Standardized risk and scoring criteria across multiple internal lending platforms.</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-value">Safe</div>
+                    <div class="stat-label">Compliance</div>
+                    <p>Highly secure data handling adhering to strict financial regulatory standards.</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-value">Flow</div>
+                    <div class="stat-label">Automation</div>
+                    <p>Eliminated manual credit polling via asynchronous Airflow triggers.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Prepared by Zulfahmi — Technical Lead & Software Engineer.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

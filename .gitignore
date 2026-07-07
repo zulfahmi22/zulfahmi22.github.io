@@ -1,3 +1,4 @@
 # Ignore markdown files (e.g. portfolio contents, documentation)
 *.md
 !README.md
+artifact/

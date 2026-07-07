@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPEX | Zulfahmi Portfolio</title>
+    <meta name="description" content="Case Study: OPEX (Operational Expenditure) System by Zulfahmi.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-mesh"></div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo"><i class="ph-bold ph-arrow-left"></i> Back to Home</a>
+            <ul class="nav-links">
+                <li><a href="#about">Summary</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#engineering">Engineering</a></li>
+                <li><a href="#impact">Impact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-page">
+        <!-- PROJECT HEADER -->
+        <section class="project-hero fade-in">
+            <div class="badge">
+                <i class="ph-fill ph-calculator"></i>
+                Internal Financial System
+            </div>
+            <h1>OPEX</h1>
+            <p class="subtitle">Operational Expenditure Management • KB Finansia Multifinance (2019-2020)</p>
+            <div class="project-tags">
+                <span class="tag">.NET Core</span>
+                <span class="tag">SQL Server</span>
+                <span class="tag">Monolith</span>
+            </div>
+        </section>
+
+        <!-- EXECUTIVE SUMMARY -->
+        <section id="about" class="executive-summary slide-up">
+            <div class="section-header">
+                <h2>Executive Summary</h2>
+            </div>
+            <div class="glass-card">
+                <p>The <strong>OPEX (Operational Expenditure)</strong> is an internal financial application I built from scratch at KB Finansia Multifinance. It manages the routine, daily expenditures required to keep business operations running smoothly.
+                </p>
+                <p>Because these expenditures are short-term and typically consumed within a single accounting period, the system directly records them as expenses in the company's income statement. The platform was developed to streamline this financial recording process accurately.</p>
+
+                <div class="platform-grid">
+                    <div class="platform-card">
+                        <i class="ph-duotone ph-desktop"></i>
+                        <h3>opex-cms</h3>
+                        <p>A monolithic web interface (CMS) for financial users to input and manage daily operational expenditures.</p>
+                    </div>
+                    <div class="platform-card">
+                        <i class="ph-duotone ph-terminal-window"></i>
+                        <h3>opex-backend</h3>
+                        <p>The core backend service processing financial logic and integrating with central databases.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section id="architecture" class="architecture slide-up">
+            <div class="section-header">
+                <h2>System Architecture & Integration</h2>
+            </div>
+            <div class="glass-card">
+                <p>The system was designed using a robust <strong>Monolithic Architecture</strong>, strictly separating the user interface from the backend processing, while centralizing data in SQL Server.</p>
+
+                <div class="custom-arch">
+                    <!-- Top Row -->
+                    <div class="arch-row">
+                        <div class="arch-box">
+                            <i class="ph-duotone ph-desktop" style="color: #38bdf8;"></i>
+                            <div class="arch-text">
+                                <strong>OPEX CMS</strong>
+                                <span>Web Interface</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connector -->
+                    <div class="arch-connector">
+                        <div class="connector-label">Internal Network</div>
+                        <i class="ph-bold ph-arrows-down-up connector-icon"></i>
+                    </div>
+
+                    <!-- API -->
+                    <div class="arch-box gke-border">
+                        <i class="ph-duotone ph-terminal-window" style="color: #00add8;"></i>
+                        <div class="arch-text">
+                            <strong>Backend Service</strong>
+                            <span>.NET Core</span>
+                        </div>
+                    </div>
+
+                    <!-- Connector -->
+                    <div class="arch-connector" style="height: 40px;">
+                        <i class="ph-bold ph-arrows-down-up connector-icon"></i>
+                    </div>
+
+                    <!-- Bottom Row -->
+                    <div class="arch-row">
+                        <div class="arch-box db-box">
+                            <i class="ph-duotone ph-database" style="color: #3b82f6;"></i>
+                            <div class="arch-text">
+                                <strong>SQL Server</strong>
+                                <span>Main Database</span>
+                            </div>
+                        </div>
+                        
+                        <div class="arch-box ext-box">
+                            <i class="ph-duotone ph-plugs-connected" style="color: #a78bfa;"></i>
+                            <div class="arch-text">
+                                <strong>Other Systems</strong>
+                                <span>REST API</span>
+                            </div>
+                        </div>
+                        
+                        <div class="arch-box ext-box">
+                            <i class="ph-duotone ph-hard-drives" style="color: #10b981;"></i>
+                            <div class="arch-text">
+                                <strong>Core System</strong>
+                                <span>DB Link Server</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENGINEERING DETAILS -->
+        <section id="engineering" class="engineering slide-up">
+            <div class="section-header">
+                <h2>Engineering Implementation</h2>
+            </div>
+            
+            <div class="grid-2">
+                <div class="glass-card detail-card">
+                    <div class="card-icon"><i class="ph-duotone ph-code"></i></div>
+                    <h3>Backend Engineering</h3>
+                    <p class="tech-stack">.NET Core • C#</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <h4>Monolithic Structure</h4>
+                            <p>Built from scratch using .NET Core to handle all core financial business logic in a centralized service.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>API Integration</h4>
+                            <p>Exposed standardized endpoints to communicate smoothly with various other peripheral systems in the company.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card detail-card">
+                    <div class="card-icon"><i class="ph-duotone ph-database"></i></div>
+                    <h3>Database & Integration</h3>
+                    <p class="tech-stack">Microsoft SQL Server • DB Link</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <h4>Relational Data</h4>
+                            <p>Structured schema for tracking short-term expenditures that tie directly into income statements.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>DB Link Server</h4>
+                            <p>Utilized direct DB Link connections specifically for rapid and secure data synchronization with the legacy Core System.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMPACT -->
+        <section id="impact" class="impact slide-up">
+            <div class="section-header">
+                <h2>Business Impact & Operations</h2>
+            </div>
+            <div class="impact-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-value">Core</div>
+                    <div class="stat-label">Financial Record</div>
+                    <p>Centralized recording of daily operational expenditures into the company's main income statements.</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-value">Sync</div>
+                    <div class="stat-label">Core System</div>
+                    <p>Reliable and direct communication with the legacy core system via DB Link Server.</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-value">Zero</div>
+                    <div class="stat-label">Paper Usage</div>
+                    <p>Achieved a 100% paperless workflow since all OPEX matters are now fully processed digitally through the system.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Prepared by Zulfahmi — Technical Lead & Software Engineer.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

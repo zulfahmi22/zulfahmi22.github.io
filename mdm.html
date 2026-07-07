@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDM | Zulfahmi Portfolio</title>
+    <meta name="description" content="Case Study: Master Data Management (MDM) by Zulfahmi.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-mesh"></div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo"><i class="ph-bold ph-arrow-left"></i> Back to Home</a>
+            <ul class="nav-links">
+                <li><a href="#about">Summary</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#engineering">Engineering</a></li>
+                <li><a href="#impact">Impact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-page">
+        <!-- PROJECT HEADER -->
+        <section class="project-hero fade-in">
+            <div class="badge">
+                <i class="ph-fill ph-hard-drives"></i>
+                Enterprise Microservices
+            </div>
+            <h1>MDM</h1>
+            <p class="subtitle">Master Data Management • KB Finansia Multifinance (2023-2025)</p>
+            <div class="project-tags">
+                <span class="tag">Go (BeeGo)</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">Redis</span>
+                <span class="tag">Microservices</span>
+            </div>
+        </section>
+
+        <!-- EXECUTIVE SUMMARY -->
+        <section id="about" class="executive-summary slide-up">
+            <div class="section-header">
+                <h2>Executive Summary</h2>
+            </div>
+            <div class="glass-card">
+                <p><strong>Master Data Management (MDM)</strong> is an enterprise platform developed at KB Finansia Multifinance to unify core business data into a single, accurate, and trusted source of truth. As a Technical Lead and Engineer, I guided the MDM team in building and scaling the service.</p>
+                <p>By eliminating scattered data points and duplicate profiles (e.g., across CRM and ERP), MDM creates <em>golden records</em> for various business entities. This prevents inconsistencies, ensures all departments utilize the most up-to-date data, and empowers critical business reporting and personalized customer services.</p>
+
+                <div class="platform-grid">
+                    <div class="platform-card">
+                        <i class="ph-duotone ph-graph"></i>
+                        <h3>7 Microservices</h3>
+                        <p>A distributed suite of independent services handling various domains like Area, Asset, Supplier, Product, Insurance, Core, and Customer data.</p>
+                    </div>
+                    <div class="platform-card">
+                        <i class="ph-duotone ph-plugs-connected"></i>
+                        <h3>Digital Ecosystem Hub</h3>
+                        <p>Acts as the centralized backbone consumed seamlessly by all digital services and internal applications within the company.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section id="architecture" class="architecture slide-up">
+            <div class="section-header">
+                <h2>System Architecture & Components</h2>
+            </div>
+            <div class="glass-card">
+                <p>The platform relies on a robust microservice architecture built with the Go (BeeGo) framework, distributed across seven specialized domains.</p>
+
+                <div class="custom-arch">
+                    <!-- Top Row -->
+                    <div class="arch-row">
+                        <div class="arch-box">
+                            <i class="ph-duotone ph-globe" style="color: #a78bfa;"></i>
+                            <div class="arch-text">
+                                <strong>Digital Services</strong>
+                                <span>Company Ecosystem</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connector -->
+                    <div class="arch-connector">
+                        <div class="connector-label">REST API (Data Consumers)</div>
+                        <i class="ph-bold ph-arrows-down-up connector-icon"></i>
+                    </div>
+
+                    <!-- API / Services -->
+                    <div class="arch-box gke-border">
+                        <i class="ph-duotone ph-hard-drives" style="color: #00add8;"></i>
+                        <div class="arch-text">
+                            <strong>MDM Microservices (Go + BeeGo)</strong>
+                            <span>Area • Asset • Supplier • Product • Insurance • Core • Customer</span>
+                        </div>
+                    </div>
+
+                    <!-- Connector -->
+                    <div class="arch-connector" style="height: 40px;">
+                        <i class="ph-bold ph-arrows-down-up connector-icon"></i>
+                    </div>
+
+                    <!-- Bottom Row -->
+                    <div class="arch-row">
+                        <div class="arch-box db-box">
+                            <i class="ph-duotone ph-database" style="color: #3b82f6;"></i>
+                            <div class="arch-text">
+                                <strong>PostgreSQL</strong>
+                                <span>Golden Record Storage</span>
+                            </div>
+                        </div>
+                        
+                        <div class="arch-box ext-box">
+                            <i class="ph-duotone ph-lightning" style="color: #fbbf24;"></i>
+                            <div class="arch-text">
+                                <strong>Redis</strong>
+                                <span>High-Speed Caching</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENGINEERING DETAILS -->
+        <section id="engineering" class="engineering slide-up">
+            <div class="section-header">
+                <h2>Engineering Implementation</h2>
+            </div>
+            
+            <div class="grid-2">
+                <!-- Backend -->
+                <div class="glass-card detail-card">
+                    <div class="card-icon"><i class="ph-duotone ph-cpu"></i></div>
+                    <h3>Microservices (BeeGo)</h3>
+                    <p class="tech-stack">Go • Domain-Driven</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <h4>Service Decoupling</h4>
+                            <p>We engineered 7 distinct services to decouple domain logic—making updates to Product data isolated from Customer data flows.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>High Performance</h4>
+                            <p>Utilizing the BeeGo framework allowed us to build highly structured, scalable REST APIs capable of serving the entire digital ecosystem reliably.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Integration -->
+                <div class="glass-card detail-card">
+                    <div class="card-icon"><i class="ph-duotone ph-database"></i></div>
+                    <h3>Storage & Caching</h3>
+                    <p class="tech-stack">PostgreSQL • Redis</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <h4>Golden Records</h4>
+                            <p>PostgreSQL manages structured, deduped profiles ensuring a high degree of data integrity across disparate corporate systems.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Caching Mechanism</h4>
+                            <p>Implemented Redis caching to dramatically reduce database loads for frequently accessed static master data, resulting in ultra-low latencies.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMPACT -->
+        <section id="impact" class="impact slide-up">
+            <div class="section-header">
+                <h2>Technical Impact</h2>
+            </div>
+            <div class="impact-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-value">Core</div>
+                    <div class="stat-label">Centralization</div>
+                    <p>Centralized all master data, preventing fragmentation across the company's digital ecosystem.</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-value">True</div>
+                    <div class="stat-label">Golden Record</div>
+                    <p>Eliminated data duplication, providing a single source of truth for business intelligence.</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-value">Fast</div>
+                    <div class="stat-label">Performance</div>
+                    <p>Redis caching accelerates data delivery for all consuming internal services.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Prepared by Zulfahmi — Technical Lead & Software Engineer.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

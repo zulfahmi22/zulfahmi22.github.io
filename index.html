@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
     <!-- Phosphor Icons -->
@@ -44,15 +44,51 @@
     <main class="container">
         <!-- HERO SECTION -->
         <section id="hero" class="hero fade-in">
-            <div class="profile-container" id="profile-container">
-                <div class="profile-fallback" id="profile-fallback">Z</div>
-            </div>
-
-            <div class="hero-content">
-                <h1>Hi, I'm <span class="highlight" id="env-name">Zulfahmi</span></h1>
-                <p class="subtitle" id="env-role">Technical Lead & Software Engineer</p>
-                <div class="role-info">
-                    Designing resilient architectures, leading engineering teams, and building scalable platforms.
+            <div class="terminal-ui">
+                <div class="terminal-header">
+                    <div class="terminal-buttons">
+                        <span class="btn-close"></span>
+                        <span class="btn-minimize"></span>
+                        <span class="btn-maximize"></span>
+                    </div>
+                    <div class="terminal-title">zulfahmi@macbook: ~</div>
+                </div>
+                <div class="terminal-body">
+                    <div class="terminal-line">
+                        <span class="prompt">➜</span> <span class="directory">~/portfolio</span> <span class="command">cat main.go</span>
+                    </div>
+                    <div class="terminal-output code-block" id="code-block-target" style="font-family: var(--font-mono); color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem; line-height: 1.5; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px; border: 1px solid var(--glass-border);">
+                        <span style="color: #bc8cff;">package</span> main<br><br>
+                        <span style="color: #bc8cff;">import</span> <span style="color: #3fb950;">"fmt"</span><br><br>
+                        <span style="color: #bc8cff;">type</span> Engineer <span style="color: #bc8cff;">struct</span> {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Name <span style="color: #58a6ff;">string</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Role <span style="color: #58a6ff;">string</span><br>
+                        }<br><br>
+                        <span style="color: #bc8cff;">func</span> <span style="color: #58a6ff;">main</span>() {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;me := Engineer{<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name: <span style="color: #3fb950;">"Zulfahmi"</span>,<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Role: <span style="color: #3fb950;">"Technical Lead & Software Engineer"</span>,<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;fmt.<span style="color: #58a6ff;">Printf</span>(<span style="color: #3fb950;">"Hi, I'm %s\n"</span>, me.Name)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;fmt.<span style="color: #58a6ff;">Printf</span>(<span style="color: #3fb950;">"Role: %s\n\n"</span>, me.Role)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;fmt.<span style="color: #58a6ff;">Println</span>(<span style="color: #3fb950;">"Designing resilient architectures..."</span>)<br>
+                        }
+                    </div>
+                    
+                    <div class="terminal-line mt-3">
+                        <span class="prompt">➜</span> <span class="directory">~/portfolio</span> <span class="command">go run main.go</span>
+                    </div>
+                    <div class="terminal-output">
+                        <h1 class="terminal-name" style="font-size: 2.5rem; margin-top: 0.5rem;">Hi, I'm <span class="highlight" id="env-name">Zulfahmi</span></h1>
+                        <p class="subtitle" id="env-role" style="font-family: var(--font-mono); font-size: 1.1rem; color: var(--accent-blue);">Role: Technical Lead & Software Engineer</p>
+                        <div class="role-info type-animation">
+                            <span id="type-target"></span><span class="cursor">_</span>
+                        </div>
+                    </div>
+                    
+                    <div class="terminal-line mt-3">
+                        <span class="prompt">➜</span> <span class="directory">~/portfolio</span> <span class="cursor-blink">_</span>
+                    </div>
                 </div>
             </div>
 
@@ -65,13 +101,74 @@
         <section id="projects" class="projects slide-up">
             <div class="section-header">
                 <h2>Featured Portfolios</h2>
-                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Explore my recent projects and case
-                    studies.</p>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Explore my recent projects and case studies.</p>
             </div>
 
-            <div class="projects-grid">
+                        <div class="carousel-wrapper">
+                <button id="carousel-prev" class="carousel-btn left-arrow"><i class="ph-bold ph-caret-left"></i></button>
+                <div class="projects-grid">
 
-                <!-- Project Card 1: ICDP -->
+                <!-- Project Card 4: OPEX -->
+                <a href="opex.html" class="project-card glass-card">
+                    <div class="project-card-icon">
+                        <i class="ph-duotone ph-calculator"></i>
+                    </div>
+                    <div class="project-card-content">
+                        <div class="badge-small">Internal Financial System</div>
+                        <h3>OPEX</h3>
+                        <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 500;">KB Finansia Multifinance &bull; 2019-2020</div>
+                        <p>Developed robust backend services for an enterprise operational expenditure system, optimizing complex SQL queries and reporting structures.</p>
+                        <div class="project-tags">
+                            <span class="tag">.NET Core</span>
+                            <span class="tag">SQL Server</span>
+                        </div>
+                    </div>
+                    <div class="project-card-arrow">
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </div>
+                </a>
+
+                <!-- Project Card 5: DEASY -->
+                <a href="deasy.html" class="project-card glass-card">
+                    <div class="project-card-icon">
+                        <i class="ph-duotone ph-storefront"></i>
+                    </div>
+                    <div class="project-card-content">
+                        <div class="badge-small">Dealer Management Platform</div>
+                        <h3>DEASY</h3>
+                        <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 500;">KB Finansia Multi Finance &bull; 2022-2023</div>
+                        <p>Spearheaded the backend architecture for a Dealer Management System, ensuring high availability and seamless integration with Flutter clients.</p>
+                        <div class="project-tags">
+                            <span class="tag">Go</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">Flutter</span>
+                        </div>
+                    </div>
+                    <div class="project-card-arrow">
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </div>
+                </a>
+
+                <!-- Project Card 7: MDM -->
+                <a href="mdm.html" class="project-card glass-card">
+                    <div class="project-card-icon">
+                        <i class="ph-duotone ph-hard-drives"></i>
+                    </div>
+                    <div class="project-card-content">
+                        <div class="badge-small">Enterprise Microservices</div>
+                        <h3>MDM</h3>
+                        <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 500;">KB Finansia Multifinance &bull; 2023-2025</div>
+                        <p>Built a resilient Master Data Management service as the single source of truth, utilizing Redis caching to serve high-throughput system requests.</p>
+                        <div class="project-tags">
+                            <span class="tag">Go (BeeGo)</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">Redis</span>
+                        </div>
+                    </div>
+                    <div class="project-card-arrow">
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </div>
+                </a><!-- Project Card 1: ICDP -->
                 <a href="icdp.html" class="project-card glass-card">
                     <div class="project-card-icon">
                         <i class="ph-duotone ph-chart-line-up"></i>
@@ -80,7 +177,7 @@
                         <div class="badge-small">Enterprise Platform</div>
                         <h3>ICDP</h3>
                         <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 500;">Sinarmas Multifinance &bull; 2026-Present</div>
-                        <p>Intelligence Customer Data Platform for predictive collection and marketing processes.</p>
+                        <p>Architected a highly scalable Customer Data Platform on GKE, leading a team to streamline predictive data pipelines and marketing integrations.</p>
                         <div class="project-tags">
                             <span class="tag">Go</span>
                             <span class="tag">Next.js</span>
@@ -101,7 +198,7 @@
                         <div class="badge-small">Collection Ecosystem</div>
                         <h3>Simcore</h3>
                         <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 500;">Sinarmas Multifinance &bull; 2026-Present</div>
-                        <p>Enterprise mobile and web platform for real-time field collections and routing.</p>
+                        <p>Led the backend engineering for an enterprise routing platform, orchestrating real-time data pipelines with Airflow and Go microservices.</p>
                         <div class="project-tags">
                             <span class="tag">React Native</span>
                             <span class="tag">Go</span>
@@ -122,53 +219,12 @@
                         <div class="badge-small">Mobile Platform</div>
                         <h3>Simetris</h3>
                         <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 500;">Sinarmas Multifinance &bull; 2026-Present</div>
-                        <p>Multifinance mobile platform for customers and sales agents including KYC and credit simulations.</p>
+                        <p>Designed the core APIs and resilient database schema for a high-traffic multifinance app handling real-time KYC and credit simulations.</p>
                         <div class="project-tags">
                             <span class="tag">Mobile App</span>
                             <span class="tag">Backend API</span>
                             <span class="tag">Go</span>
                             <span class="tag">PostgreSQL</span>
-                        </div>
-                    </div>
-                    <div class="project-card-arrow">
-                        <i class="ph-bold ph-arrow-right"></i>
-                    </div>
-                </a>
-
-                <!-- Project Card 4: OPEX -->
-                <a href="opex.html" class="project-card glass-card">
-                    <div class="project-card-icon">
-                        <i class="ph-duotone ph-calculator"></i>
-                    </div>
-                    <div class="project-card-content">
-                        <div class="badge-small">Internal Financial System</div>
-                        <h3>OPEX</h3>
-                        <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 500;">KB Finansia Multifinance &bull; 2019-2020</div>
-                        <p>Operational Expenditure management built with .NET Core and SQL Server for daily accounting.</p>
-                        <div class="project-tags">
-                            <span class="tag">.NET Core</span>
-                            <span class="tag">SQL Server</span>
-                        </div>
-                    </div>
-                    <div class="project-card-arrow">
-                        <i class="ph-bold ph-arrow-right"></i>
-                    </div>
-                </a>
-
-                <!-- Project Card 5: DEASY -->
-                <a href="deasy.html" class="project-card glass-card">
-                    <div class="project-card-icon">
-                        <i class="ph-duotone ph-storefront"></i>
-                    </div>
-                    <div class="project-card-content">
-                        <div class="badge-small">Dealer Management Platform</div>
-                        <h3>DEASY</h3>
-                        <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 500;">KB Finansia Multi Finance &bull; 2022-2023</div>
-                        <p>Backend service for a multi-platform (Android & iOS) Dealer Management System.</p>
-                        <div class="project-tags">
-                            <span class="tag">Go</span>
-                            <span class="tag">PostgreSQL</span>
-                            <span class="tag">Flutter</span>
                         </div>
                     </div>
                     <div class="project-card-arrow">
@@ -185,7 +241,7 @@
                         <div class="badge-small">Backend Service</div>
                         <h3>RAaS</h3>
                         <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 500;">Sinarmas Multifinance &bull; 2026-Present</div>
-                        <p>Risk Assessment as a Service middleware for centralized credit scoring and bureau integration.</p>
+                        <p>Engineered a centralized Risk Assessment middleware utilizing event-driven architecture to integrate external credit bureaus and scoring models.</p>
                         <div class="project-tags">
                             <span class="tag">Microservice</span>
                             <span class="tag">Airflow</span>
@@ -197,27 +253,10 @@
                     </div>
                 </a>
 
-                <!-- Project Card 7: MDM -->
-                <a href="mdm.html" class="project-card glass-card">
-                    <div class="project-card-icon">
-                        <i class="ph-duotone ph-hard-drives"></i>
-                    </div>
-                    <div class="project-card-content">
-                        <div class="badge-small">Enterprise Microservices</div>
-                        <h3>MDM</h3>
-                        <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 500;">KB Finansia Multifinance &bull; 2023-2025</div>
-                        <p>Master Data Management centralized source of truth for digital ecosystems.</p>
-                        <div class="project-tags">
-                            <span class="tag">Go (BeeGo)</span>
-                            <span class="tag">PostgreSQL</span>
-                            <span class="tag">Redis</span>
-                        </div>
-                    </div>
-                    <div class="project-card-arrow">
-                        <i class="ph-bold ph-arrow-right"></i>
-                    </div>
-                </a>
+                
 
+            </div>
+                <button id="carousel-next" class="carousel-btn right-arrow"><i class="ph-bold ph-caret-right"></i></button>
             </div>
         </section>
 

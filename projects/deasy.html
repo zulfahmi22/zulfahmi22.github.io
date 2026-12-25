@@ -3,24 +3,24 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>DEASY | Zulfahmi Portfolio</title>
     <meta name="description" content="Case Study: DEASY (Dealer Management System) by Zulfahmi.">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
 
 <body>
@@ -29,13 +29,16 @@
 
     <nav class="navbar">
         <div class="container nav-content">
-            <a href="index.html" class="logo"><i class="ph-bold ph-arrow-left"></i> Back to Home</a>
-            <ul class="nav-links">
+            <a href="../index.html" class="logo"><i class="ph-bold ph-arrow-left"></i> Back to Home</a>
+            <ul class="nav-links" id="nav-links">
                 <li><a href="#about">Summary</a></li>
                 <li><a href="#architecture">Architecture</a></li>
                 <li><a href="#engineering">Engineering</a></li>
                 <li><a href="#impact">Impact</a></li>
             </ul>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+                <i class="ph-bold ph-list"></i>
+            </button>
         </div>
     </nav>
 
@@ -93,7 +96,7 @@
                     <!-- Top Row -->
                     <div class="arch-row">
                         <div class="arch-box">
-                            <i class="ph-duotone ph-device-mobile" style="color: #a78bfa;"></i>
+                            <i class="ph-duotone ph-device-mobile" style="color: #A8A29E;"></i>
                             <div class="arch-text">
                                 <strong>Deasy Mobile & Web</strong>
                                 <span>Flutter (iOS, Android, & Web)</span>
@@ -109,7 +112,7 @@
 
                     <!-- API -->
                     <div class="arch-box gke-border">
-                        <i class="ph-duotone ph-terminal-window" style="color: #00add8;"></i>
+                        <i class="ph-duotone ph-terminal-window" style="color: #C8A96A;"></i>
                         <div class="arch-text">
                             <strong>Deasy Backend Service</strong>
                             <span>Go + Echo Framework</span>
@@ -124,7 +127,7 @@
                     <!-- Bottom Row -->
                     <div class="arch-row">
                         <div class="arch-box db-box">
-                            <i class="ph-duotone ph-database" style="color: #3b82f6;"></i>
+                            <i class="ph-duotone ph-database" style="color: #94A3B8;"></i>
                             <div class="arch-text">
                                 <strong>PostgreSQL</strong>
                                 <span>Relational Storage</span>
@@ -132,7 +135,7 @@
                         </div>
                         
                         <div class="arch-box ext-box">
-                            <i class="ph-duotone ph-plugs-connected" style="color: #10b981;"></i>
+                            <i class="ph-duotone ph-plugs-connected" style="color: #6BA588;"></i>
                             <div class="arch-text">
                                 <strong>Internal Services</strong>
                                 <span>Integration Gateway</span>
@@ -195,19 +198,33 @@
             </div>
             <div class="impact-grid">
                 <div class="glass-card stat-card">
-                    <div class="stat-value">Fast</div>
-                    <div class="stat-label">Performance</div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Flutter Platforms</div>
                     <p>Go and Echo framework ensure lightning-fast API responses for dealers on the field.</p>
                 </div>
                 <div class="glass-card stat-card">
-                    <div class="stat-value">Sync</div>
-                    <div class="stat-label">Integration</div>
+                    <div class="stat-value">REST</div>
+                    <div class="stat-label">Partner API Ecosystem</div>
                     <p>Seamless data exchange via RESTful APIs with corporate partner ecosystems.</p>
                 </div>
                 <div class="glass-card stat-card">
-                    <div class="stat-value">Scale</div>
-                    <div class="stat-label">Reliability</div>
+                    <div class="stat-value">Go</div>
+                    <div class="stat-label">Echo Backend Service</div>
                     <p>The backend effortlessly scales to support growing daily active dealers and transactions.</p>
+                </div>
+            </div>
+        </section>
+        <!-- CASE STUDY NAVIGATION -->
+        <section class="case-study-nav slide-up">
+            <div class="glass-card case-study-nav-box">
+                <div>
+                    <h3 style="margin-bottom: 0.25rem;">Interested in this architecture?</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.92rem;">Explore another case study or reach out to discuss Technical Lead opportunities.</p>
+                </div>
+                <div class="case-study-nav-links">
+                    <a href="mdm.html" class="btn btn-secondary"><i class="ph-bold ph-arrow-left"></i> MDM</a>
+                    <a href="opex.html" class="btn btn-secondary">OPEX <i class="ph-bold ph-arrow-right"></i></a>
+                    <a href="../index.html#contact" class="btn btn-primary"><i class="ph-bold ph-envelope-simple"></i> Contact</a>
                 </div>
             </div>
         </section>
@@ -220,7 +237,8 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="assets/js/script.js"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/script.js"></script>
 </body>
 
 </html>

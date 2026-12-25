@@ -1,4 +1,10 @@
-# Ignore markdown files (e.g. portfolio contents, documentation)
+# OS files
+.DS_Store
+Thumbs.db
+
+# Ignore markdown files (except README.md)
 *.md
 !README.md
+
+# Local artifacts
 artifact/

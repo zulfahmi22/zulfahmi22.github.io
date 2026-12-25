@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 0. Load Environment Data (if available)
+    // 1. Load Environment Data (from config.js if loaded)
     if (typeof ENV !== 'undefined') {
         const setText = (id, text) => {
             const el = document.getElementById(id);
@@ -9,10 +9,15 @@ document.addEventListener('DOMContentLoaded', () => {
             const el = document.getElementById(id);
             if (el && url) el.href = url;
         };
+        const setImage = (id, filename) => {
+            const el = document.getElementById(id);
+            if (el && filename) el.src = `assets/images/profile/${filename}`;
+        };
 
         // Hero
         setText('env-name', ENV.NAME);
         setText('env-role', ENV.ROLE);
+        setImage('env-profile-img', ENV.PROFILE_IMG);
 
         // Contact Links & Text
         setLink('env-email-link', `mailto:${ENV.EMAIL}`);
@@ -20,147 +25,103 @@ document.addEventListener('DOMContentLoaded', () => {
 
         setLink('env-linkedin-link', ENV.LINKEDIN_URL);
         setText('env-linkedin-text', ENV.LINKEDIN_DISPLAY);
+        setLink('hero-linkedin-link', ENV.LINKEDIN_URL);
 
         setLink('env-github-link', ENV.GITHUB_URL);
         setText('env-github-text', ENV.GITHUB_DISPLAY);
+        setLink('nav-github-link', ENV.GITHUB_URL);
 
         setLink('env-whatsapp-link', `https://wa.me/${ENV.WHATSAPP_NUMBER}`);
         setText('env-whatsapp-text', ENV.WHATSAPP_DISPLAY);
-    }
 
-    // 1. Typing Animation for Terminal UI
-    const codeBlock = document.getElementById('code-block-target');
-    const typeTarget = document.getElementById('type-target');
-    
-    if (codeBlock) {
-        const rawHTML = codeBlock.innerHTML.trim();
-        codeBlock.innerHTML = ''; // Clear initially
-        
-        function typeHTML(element, html, speed, callback) {
-            let i = 0;
-            let isTag = false;
-            let currentHTML = '';
-            
-            function typeWriter() {
-                if (i < html.length) {
-                    const char = html.charAt(i);
-                    currentHTML += char;
-                    
-                    if (char === '<') isTag = true;
-                    if (char === '>') isTag = false;
-                    
-                    if (isTag) {
-                        i++;
-                        typeWriter(); // Skip delay for HTML tags
-                    } else {
-                        element.innerHTML = currentHTML;
-                        i++;
-                        setTimeout(typeWriter, speed);
-                    }
-                } else {
-                    if (callback) callback();
-                }
-            }
-            typeWriter();
+        // Request CV email shortcut
+        const requestCvBtn = document.getElementById('request-cv-btn');
+        if (requestCvBtn && ENV.EMAIL) {
+            requestCvBtn.href = `mailto:${ENV.EMAIL}?subject=${encodeURIComponent('CV Request — Zulfahmi (Technical Lead)')}`;
         }
-        
-        // Start animating the code block
-        setTimeout(() => {
-            typeHTML(codeBlock, rawHTML, 15, () => {
-                // After code finishes typing, start the role typing
-                if (typeTarget) {
-                    const textToType = "Designing resilient architectures, leading engineering teams, and building scalable platforms.";
-                    let j = 0;
-                    typeTarget.textContent = ''; 
-                    
-                    function roleTypeWriter() {
-                        if (j < textToType.length) {
-                            typeTarget.textContent += textToType.charAt(j);
-                            j++;
-                            setTimeout(roleTypeWriter, 40);
-                        }
-                    }
-                    setTimeout(roleTypeWriter, 500);
-                }
-            });
-        }, 500);
     }
 
     // 2. Navbar Scroll Effect
     const navbar = document.querySelector('.navbar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    });
+    if (navbar) {
+        const handleScroll = () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+        };
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+    }
 
-    // 3. Intersection Observer for Scroll Animations
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.15
-    };
-
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
+    // 3. Mobile Navigation Toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = navToggle.querySelector('i');
+            if (icon) {
+                icon.className = isOpen ? 'ph-bold ph-x' : 'ph-bold ph-list';
             }
         });
-    }, observerOptions);
 
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+                const icon = navToggle.querySelector('i');
+                if (icon) icon.className = 'ph-bold ph-list';
+            });
+        });
+    }
+
+    // 4. Intersection Observer for Scroll Reveal Animations
     const animatedElements = document.querySelectorAll('.slide-up');
-    animatedElements.forEach(el => observer.observe(el));
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { root: null, rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
 
-    // 4. 3D Hover Effect for Cards
-    const cards = document.querySelectorAll('.glass-card');
-    cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left; // x position within the element.
-            const y = e.clientY - rect.top;  // y position within the element.
-            
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            
-            const rotateX = ((y - centerY) / centerY) * -10; // Max rotation 10deg
-            const rotateY = ((x - centerX) / centerX) * 10;
-            
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
-        });
-        
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)`;
-            // Wait for transition to reset before clearing inline transform
+        animatedElements.forEach(el => observer.observe(el));
+    } else {
+        animatedElements.forEach(el => el.classList.add('visible'));
+    }
+
+    // 5. Copy Email Button
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const email = (typeof ENV !== 'undefined' && ENV.EMAIL)
+                ? ENV.EMAIL
+                : (document.getElementById('env-email-text')?.textContent?.trim() || '');
+
+            if (!email) return;
+
+            try {
+                await navigator.clipboard.writeText(email);
+            } catch {
+                const temp = document.createElement('textarea');
+                temp.value = email;
+                temp.style.position = 'fixed';
+                temp.style.opacity = '0';
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+            }
+
+            copyEmailBtn.classList.add('copied');
+            copyEmailBtn.innerHTML = '<i class="ph-bold ph-check"></i> Copied!';
             setTimeout(() => {
-                card.style.transform = '';
-            }, 300); // matches CSS transition time
-        });
-    });
-    // 5. Portfolio Carousel
-    const prevBtn = document.getElementById('carousel-prev');
-    const nextBtn = document.getElementById('carousel-next');
-    const carousel = document.querySelector('.projects-grid');
-    
-    if (prevBtn && nextBtn && carousel) {
-        prevBtn.addEventListener('click', () => {
-            const firstCard = carousel.querySelector('.project-card');
-            if(firstCard) {
-                const scrollAmount = firstCard.offsetWidth + parseFloat(getComputedStyle(carousel).gap || '32');
-                carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-            }
-        });
-        
-        nextBtn.addEventListener('click', () => {
-            const firstCard = carousel.querySelector('.project-card');
-            if(firstCard) {
-                const scrollAmount = firstCard.offsetWidth + parseFloat(getComputedStyle(carousel).gap || '32');
-                carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-            }
+                copyEmailBtn.classList.remove('copied');
+                copyEmailBtn.innerHTML = '<i class="ph-bold ph-copy"></i> Copy email';
+            }, 2200);
         });
     }
 });
-
